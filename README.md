@@ -3,5 +3,5 @@
 The website for PrimeTax Consultancy SMC-Private Limited, Islamabad.
 
 - Pages are plain HTML in `public/`.
-- Cloudflare deploys the site from the `main` branch using `wrangler.jsonc`.
-- Live at https://primetaxconsultancy.muaazabid96.workers.dev/
+- Cloudflare Pages deploys `public/` from the `main` branch (no build command). `wrangler.jsonc` is only for the older Worker copy; Pages skips it.
+- Live at https://primetax.pages.dev/
