@@ -130,7 +130,7 @@ section{padding:72px 0}
 .steps2 b{font-size:18px}
 @media(max-width:900px){.steps,.steps2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
 @media(max-width:640px){.steps,.steps2{grid-template-columns:minmax(0,1fr)}}
-.dark{background:var(--sand)}
+.dark{background:var(--paper)}
 
 /* who we work with (service pages) */
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:2px solid var(--ink)}
