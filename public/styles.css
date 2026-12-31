@@ -51,7 +51,7 @@ p{margin:0 0 1em}
 .btn.dark:hover{background:var(--ink2)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 28px}
-@media(max-width:860px){.nav{order:3;width:100%;margin:0 0 6px;overflow-x:auto;flex-wrap:nowrap;gap:20px}.nav a{flex:none}.top .btn{margin-left:auto}}
+@media(max-width:860px){html{scroll-padding-top:150px}.nav{order:3;width:100%;margin:0 0 6px;overflow-x:auto;flex-wrap:nowrap;gap:20px}.nav a{flex:none}.top .btn{margin-left:auto}}
 @media(max-width:640px){.brand small{display:none}.top .wrap{gap:12px 16px}.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.util .wrap{justify-content:flex-start;gap:2px 16px}.util span:first-child{display:none}}
 @media(max-width:420px){.brand small{display:none}.top .btn span{display:none}.top .btn{padding:0 14px}}
 @media(max-width:480px){.ctas .btn{flex:1 1 100%}}
