@@ -1,0 +1,18 @@
+name: Tell Bing and other search engines about page changes
+on:
+  push:
+    branches: [main]
+    paths: ['public/**']
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Cloudflare deploy
+        run: sleep 120
+      - name: Send the sitemap's pages to IndexNow
+        run: |
+          URLS=$(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"primetaxconsultancy.muaazabid96.workers.dev","key":"f98c45fbae4872823006e66b80732f28","keyLocation":"https://primetaxconsultancy.muaazabid96.workers.dev/f98c45fbae4872823006e66b80732f28.txt","urlList":%s}' "$URLS")
+          curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
